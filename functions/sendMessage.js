@@ -32,7 +32,9 @@ export async function onRequest(context) {
 
     try {
         const chat_id = bot.decryption(token);
-        const ret = await bot.sendMessage({ text: message, chat_id: chat_id });
+        // 处理换行符: 支持 \n 转义字符和 URL 编码的换行符
+        const processedMessage = message ? message.replace(/\\n/g, '\n') : '';
+        const ret = await bot.sendMessage({ text: processedMessage, chat_id: chat_id });
 
         if (ret.ok) {
             return new Response(JSON.stringify({ code: 200, message: 'success' }), {
